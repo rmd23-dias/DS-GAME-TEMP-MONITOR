@@ -84,7 +84,7 @@ class MainActivity : Activity() {
         voltage.text=(if(b>=0) "$b%" else "N/A")+"  •  "+(if(v>=0) String.format("%.2f V",v/1000f) else "N/A")
         ram.text=if(r>=0) "$r% terpakai" else "Tidak tersedia"
         thermal.text=when(th){0->"Normal";1->"Ringan";2->"Sedang";3->"Berat";4->"Kritis";5->"Darurat";6->"Mati";else->"Tidak tersedia"}
-        if(t>=0){samples.add(t/10f);if(samples.size>60)samples.removeAt(0);graph.invalidate()
+        if(t>=0){samples.add(t/10f);if(samples.size>60)samples.removeAt(0);graph.setValues(samples)
             if(t>=450) status.text="PERINGATAN: suhu baterai tinggi!"
             else if(prefs.getLong("updated",0L)>0) status.text="Pemantauan aktif • data diperbarui setiap 2 detik"
         }
